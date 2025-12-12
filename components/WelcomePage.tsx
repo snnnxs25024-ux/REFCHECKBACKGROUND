@@ -1,11 +1,15 @@
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Lock } from 'lucide-react';
+import { AdminLoginModal } from './AdminLoginModal';
 
 interface WelcomePageProps {
   onStart: () => void;
+  onAdminLoginSuccess: () => void;
 }
 
-export const WelcomePage: React.FC<WelcomePageProps> = ({ onStart }) => {
+export const WelcomePage: React.FC<WelcomePageProps> = ({ onStart, onAdminLoginSuccess }) => {
+  const [showLoginModal, setShowLoginModal] = useState(false);
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 relative overflow-hidden font-inter text-slate-900">
       
@@ -51,10 +55,27 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onStart }) => {
           </button>
         </div>
 
-        <div className="mt-20 text-xs text-slate-400 tracking-widest uppercase">
-          &copy; 2024 PT Swapro International
+        {/* Footer with Secret Trigger */}
+        <div className="mt-20 flex items-center gap-2 text-xs text-slate-400 tracking-widest uppercase select-none">
+          <span>&copy; 2024 PT Swapro International</span>
+          
+          {/* THE SECRET GHOST LOCK */}
+          <span 
+            onDoubleClick={() => setShowLoginModal(true)}
+            className="cursor-default opacity-20 hover:opacity-50 transition-opacity p-1"
+            title="Secure Connection"
+          >
+            <Lock size={10} />
+          </span>
         </div>
       </div>
+
+      {/* Admin Login Modal */}
+      <AdminLoginModal 
+        isOpen={showLoginModal} 
+        onClose={() => setShowLoginModal(false)}
+        onLoginSuccess={onAdminLoginSuccess}
+      />
 
       {/* Custom Animations */}
       <style>{`
